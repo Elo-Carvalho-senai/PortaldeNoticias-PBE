@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPFC Notícias</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="container">
+
+            <!-- Logo -->
+            <a href="#" class="logo">SPFC</a>
+
+            <!-- Menu -->
+            <nav class="nav" aria-label="Menu principal">
+                <div class="nav-links">
+                    <a href="#" class="active">Home</a>
+                    <a href="noticia.html">Serviços</a>
+                    <a href="blog.html">Blog</a>
+                    <a href="contato.html">Contato</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+
+    <section class="hero">
+
+        <!-- Logo grande no centro -->
+        <img src="/img/logo.png" alt="Logo do SPFC" class="logo-hero">
+
+        <div class="hero-content">
+            <h1 class="hero-title">Seu canal de notícias oficial!</h1>
+
+            <!-- Subtítulo do Grid -->
+            <h2 class="hero-subtitle">Grid de Notícias</h2>
+        </div>
+    </section>
+
+    <form action="/" method="GET" class="barra-pesquisa">
+        <input type="text" name="q" placeholder="Buscar notícias..." required />
+        <button type="submit">Pesquisar</button>
+    </form>
+
+    <!-- INÍCIO DO LOOP: Para cada notícia na lista... -->
+                    <% noticias.forEach(function(item) { %>
+                        <article class="cartao destaque-zao">
+                            <img src="<%= item.urlToImage || '/img/padrao.jpg' %>" alt="Imagem da notícia"
+                                class="img-cover" onerror="this.src='/img/padrao.jpg'">
+                            <div class="texto-sobreposto">
+                                <h2>
+                                    <%= item.title %>
+                                </h2>
+                                <a href="<%= item.url %>" target="_blank"
+                                    style="color: #fff; text-decoration: underline;">
+                                    Ler completa
+                                </a>
+                            </div>
+                        </article>
+
+                        <% }); %>
+                            <!-- FIM DO LOOP -->
+
+
+</body>
+
+</html>
